@@ -1,0 +1,11 @@
+include LICENSE README.md PROJECT.md CHANGELOG.md
+recursive-include docs *.md *.png
+recursive-include labels hardware-test.json hardware-test.png
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include tools *.py
+prune .local
+prune .venv
+prune .venv314
+prune .pytest_cache
+global-exclude __pycache__ *.py[cod] .DS_Store

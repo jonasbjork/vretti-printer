@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "width_mm": 101.6,
+  "height_mm": 152.4,
+  "gap_mm": 3.0,
+  "elements": [
+    {
+      "kind": "text",
+      "x": 64,
+      "y": 64,
+      "width": 680,
+      "height": 60,
+      "value": "Vretti 420B - USB test",
+      "font_size": 42,
+      "id": "title"
+    },
+    {
+      "kind": "text",
+      "x": 64,
+      "y": 140,
+      "width": 680,
+      "height": 60,
+      "value": "ÅÄÖ åäö - Unicode",
+      "font_size": 42,
+      "id": "unicode"
+    },
+    {
+      "kind": "qr",
+      "x": 64,
+      "y": 240,
+      "width": 240,
+      "height": 240,
+      "value": "VRETTI-420B-TEST",
+      "font_size": 48,
+      "id": "qr"
+    },
+    {
+      "kind": "barcode",
+      "x": 64,
+      "y": 540,
+      "width": 680,
+      "height": 120,
+      "value": "VRETTI420B",
+      "font_size": 48,
+      "id": "barcode"
+    },
+    {
+      "kind": "text",
+      "x": 64,
+      "y": 680,
+      "width": 680,
+      "height": 50,
+      "value": "Code 128: VRETTI420B",
+      "font_size": 30,
+      "id": "barcode-caption"
+    },
+    {
+      "kind": "image",
+      "x": 64,
+      "y": 800,
+      "width": 400,
+      "height": 160,
+      "value": "iVBORw0KGgoAAAANSUhEUgAAAZAAAACgCAYAAAAisjrVAAACdUlEQVR4nO3cIQ7DMBAAwXOV/3/ZBZWqkoKsUdUZlACbrs7g1szsAYCbHncPAICAAJBdnz97e80C4Lu11vvbExYAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgABwvkzxdLHWP7BwEuDFBAJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkAiIAAkAgJAIiAAJAICQCIgACQCAkByzaG99+kVAPwgEwgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkAgIAImAAJAICACJgACQCAgAiYAAkKyZ2e0oAP/MBAJAIiAATPEE90kMQDImwuUAAAAASUVORK5CYII=",
+      "font_size": 48,
+      "id": "calibration"
+    },
+    {
+      "kind": "text",
+      "x": 64,
+      "y": 980,
+      "width": 680,
+      "height": 50,
+      "value": "Frame: 50 x 20 mm at 8 dots/mm",
+      "font_size": 30,
+      "id": "calibration-caption"
+    }
+  ]
+}

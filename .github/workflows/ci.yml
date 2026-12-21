@@ -1,0 +1,52 @@
+name: Test and build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install development and build dependencies
+        run: python -m pip install -e '.[dev]' build twine
+      - name: Run offline tests
+        run: python -m pytest -q
+      - name: Check dependency compatibility
+        run: python -m pip check
+      - name: Build source and wheel distributions
+        run: python -m build
+      - name: Validate distribution metadata
+        run: python -m twine check dist/*
+      - name: Install wheel into a clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/vretti-wheel"
+          "$RUNNER_TEMP/vretti-wheel/bin/python" -m pip install "$GITHUB_WORKSPACE"/dist/*.whl
+      - name: Smoke-test installed wheel outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: '"$RUNNER_TEMP/vretti-wheel/bin/python" "$GITHUB_WORKSPACE/scripts/smoke_installed.py"'
+      - name: Install source distribution into another clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/vretti-source"
+          "$RUNNER_TEMP/vretti-source/bin/python" -m pip install "$GITHUB_WORKSPACE"/dist/*.tar.gz
+      - name: Smoke-test installed source distribution
+        working-directory: ${{ runner.temp }}
+        run: '"$RUNNER_TEMP/vretti-source/bin/python" "$GITHUB_WORKSPACE/scripts/smoke_installed.py"'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error

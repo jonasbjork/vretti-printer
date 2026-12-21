@@ -1,0 +1,1 @@
+"""Vretti USB label designer."""

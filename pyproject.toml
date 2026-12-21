@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vretti-printer"
+version = "0.1.0a1"
+description = "A native macOS label designer for the Vretti 420B USB thermal printer"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Jonas Björk"}]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Operating System :: MacOS :: MacOS X",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Printing",
+]
+dependencies = [
+  "PySide6>=6.8,<7",
+  "Pillow>=11,<14",
+  "pyusb>=1.2,<2",
+  "qrcode>=8,<9",
+  "python-barcode>=0.15,<1",
+]
+
+[project.urls]
+Repository = "https://github.com/jonasbjork/vretti-printer"
+Issues = "https://github.com/jonasbjork/vretti-printer/issues"
+Changelog = "https://github.com/jonasbjork/vretti-printer/blob/main/CHANGELOG.md"
+Funding = "https://buymeacoffee.com/jonasbjork"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+vretti-printer = "vretti_printer.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
